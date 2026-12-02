@@ -15,9 +15,9 @@
 ## 里面有什么
 
 - `CharacterBody3D` 的移动、重力、跳跃和固体碰撞
-- 一次性的 `Area3D` 拾取，会挡住重复捡取和无关物体
+- 信号的拾取区域用 `Area3D` 实现。只有玩家能触发，同一个信号只计一次
 - 用 `Timer` 控制交付时限，以及完成 / 超时两种结果
-- 有边界的等距场地、可读的界面，以及重开
+- 等距视角的场地有实体围墙，屏幕上能看到已收集的信号数和剩余时间
 
 ## 复现检查
 
@@ -28,11 +28,11 @@ godot --headless --path . --script res://tests/integration.gd
 godot --path . -- --capture
 ```
 
-第一条会真正跑场景（含引擎物理和计时器），写出 `evidence/integration-results.json`，有检查失败就非零退出。第二条会渲染场景并保存 `evidence/preview.png`，需要图形界面。
+第一条命令启动场景，运行引擎的物理和计时器检查，再把结果写入 `evidence/integration-results.json`。任一项失败都会返回非零退出码。第二条在图形窗口中渲染场景，保存为 `evidence/preview.png`。
 
-记录结果：在 Windows、Godot 4.7.2 上 10 项检查全部通过、0 项失败。覆盖重力落地、跳跃、边界碰撞、未完成路线、无关物体、真正捡到、拒绝重复捡取、成功交付和超时。检查用的是脚本模拟操作。见 [带时间戳的报告](evidence/integration-results.json)。
+仓库里的[运行记录](evidence/integration-results.json)来自 Windows 上的 Godot 4.7.2，10 项全部通过。脚本让角色落地、跳跃、撞向围墙，再检查拾取和交付：少拿一个信号能否交付、同一个能否重复计数、超时后再到终点会怎样。
 
-浏览器、手机和其他系统还没测过。这个示例没有存档点，也不能放到别的平台游戏里直接重生。
+浏览器、手机和其他系统还没测过。按 **R** 会从头开始，没有中途存档点。
 
 MIT 许可。
 
@@ -50,6 +50,6 @@ godot --headless --path . --script res://tests/integration.gd
 godot --path . -- --capture
 ```
 
-Recorded result: 10 checks passed, 0 failed on Windows with Godot 4.7.2. See `evidence/integration-results.json`. The second command needs a graphical session to write `evidence/preview.png`.
+Recorded result: 10 checks passed, 0 failed on Windows with Godot 4.7.2. See the [recorded checks](evidence/integration-results.json). The second command needs a graphical session to write `evidence/preview.png`.
 
 </details>
